@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login | HVR Store</title><link rel="stylesheet" href="style.css">
+<style>
+.auth-wrap{min-height:calc(100vh - 72px);display:grid;place-items:center;padding:35px 15px;background:linear-gradient(120deg,#e5efff,#f7f9fc)}
+.auth-card{width:min(440px,100%);background:#fff;padding:38px;border-radius:9px;box-shadow:0 12px 40px #172b6318}
+.auth-card h1{margin:0 0 8px;color:var(--navy);font-size:27px}.auth-card>p{color:var(--muted);font-size:13px;margin:0 0 25px}
+.auth-card label{display:block;font-size:12px;font-weight:700;margin:16px 0 7px}
+.auth-card input{width:100%;padding:13px;border:1px solid #dce2ed;border-radius:4px;font:inherit;font-size:14px}
+.auth-card input:focus{outline:2px solid #c8dcff;border-color:var(--blue)}
+.auth-card .button{width:100%;margin-top:22px}.auth-bottom{text-align:center;font-size:13px;margin-top:22px;color:var(--muted)}.auth-bottom a{color:var(--blue);font-weight:700}
+.auth-message{font-size:12px;line-height:1.5;margin-top:12px}
+</style></head><body>
+<header class="topbar"><a class="brand" href="index.html"><span>HVR</span> Store<small>Explore <b>Plus</b></small></a><nav class="top-actions"><a href="index.html">Back to Store</a></nav></header>
+<main class="auth-wrap"><section class="auth-card">
+<p class="eyebrow">YOUR HVR STORE ACCOUNT</p><h1>Welcome back</h1><p>Login to continue shopping and manage your orders.</p>
+<form id="login-form">
+<label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+<button class="button button-primary" id="login-btn" type="submit">Login securely</button>
+<p id="login-message" class="auth-message" aria-live="polite"></p>
+</form>
+<div class="auth-bottom">New to HVR Store? <a href="register.html">Create an account</a></div>
+</section></main>
+<script>
+const API_BASE_URL="https://rztsdst9r2.execute-api.us-east-1.amazonaws.com";
+document.getElementById("login-form").addEventListener("submit",async e=>{
+ e.preventDefault();const btn=document.getElementById("login-btn"),msg=document.getElementById("login-message");
+ btn.disabled=true;btn.textContent="Signing in...";msg.textContent="";
+ try{
+  const response=await fetch(API_BASE_URL+"/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:document.getElementById("email").value.trim(),password:document.getElementById("password").value})});
+  const data=await response.json();if(!response.ok)throw new Error(data.message||"Invalid email or password.");
+  if(!data.customerId)throw new Error("Login response did not include a customer ID.");
+  localStorage.setItem("hvrCustomerId",data.customerId);
+  msg.style.color="#16834a";msg.textContent="Login successful. Redirecting...";
+  const next=new URLSearchParams(location.search).get("next");
+  setTimeout(()=>location.href=next||"index.html",700);
+ }catch(err){msg.style.color="#c03939";msg.textContent=err.message;}
+ finally{btn.disabled=false;btn.textContent="Login securely";}
+});
+</script></body></html>

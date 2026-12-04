@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Create account | HVR Store</title><link rel="stylesheet" href="style.css">
+<style>
+.auth-wrap{min-height:calc(100vh - 72px);display:grid;place-items:center;padding:35px 15px;background:linear-gradient(120deg,#e5efff,#f7f9fc)}
+.auth-card{width:min(500px,100%);background:white;padding:36px;border-radius:9px;box-shadow:0 12px 40px #172b6318}
+.auth-card h1{margin:0 0 8px;color:var(--navy);font-size:27px}.auth-card>p{color:var(--muted);font-size:13px;margin:0 0 22px}
+.auth-card label{display:block;font-size:12px;font-weight:700;margin:13px 0 6px}
+.auth-card input{width:100%;padding:12px;border:1px solid #dce2ed;border-radius:4px;font:inherit;font-size:14px}
+.auth-card input:focus{outline:2px solid #c8dcff;border-color:var(--blue)}
+.auth-card .button{width:100%;margin-top:20px}.auth-bottom{text-align:center;font-size:13px;margin-top:20px;color:var(--muted)}.auth-bottom a{color:var(--blue);font-weight:700}.auth-message{font-size:12px;line-height:1.5;margin-top:12px}
+</style></head><body>
+<header class="topbar"><a class="brand" href="index.html"><span>HVR</span> Store<small>Explore <b>Plus</b></small></a><nav class="top-actions"><a href="index.html">Back to Store</a></nav></header>
+<main class="auth-wrap"><section class="auth-card">
+<p class="eyebrow">JOIN HVR STORE</p><h1>Create your account</h1><p>Sign up to shop and keep track of your orders.</p>
+<form id="register-form">
+<label for="name">Full name</label><input id="name" autocomplete="name" placeholder="Your full name" required>
+<label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+<label for="password">Password</label><input id="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required>
+<label for="phone">Phone number</label><input id="phone" type="tel" autocomplete="tel" placeholder="Phone number" required>
+<label for="address">Delivery address</label><input id="address" autocomplete="street-address" placeholder="City, State" required>
+<button class="button button-primary" id="register-btn" type="submit">Create account</button>
+<p id="register-message" class="auth-message" aria-live="polite"></p>
+</form><div class="auth-bottom">Already have an account? <a href="login.html">Login</a></div>
+</section></main>
+<script>
+const API_BASE_URL="https://rztsdst9r2.execute-api.us-east-1.amazonaws.com";
+document.getElementById("register-form").addEventListener("submit",async e=>{
+ e.preventDefault();const btn=document.getElementById("register-btn"),msg=document.getElementById("register-message");
+ btn.disabled=true;btn.textContent="Creating account...";msg.textContent="";
+ try{
+  const body={name:document.getElementById("name").value.trim(),email:document.getElementById("email").value.trim(),password:document.getElementById("password").value,phone:document.getElementById("phone").value.trim(),address:document.getElementById("address").value.trim()};
+  const response=await fetch(API_BASE_URL+"/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  const data=await response.json();if(!response.ok)throw new Error(data.message||"Registration failed.");
+  msg.style.color="#16834a";msg.textContent="Account created successfully. Redirecting to login...";
+  e.target.reset();setTimeout(()=>location.href="login.html",1000);
+ }catch(err){msg.style.color="#c03939";msg.textContent=err.message;}
+ finally{btn.disabled=false;btn.textContent="Create account";}
+});
+</script></body></html>

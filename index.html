@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HVR Store | Shop Online</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span>HVR</span> Store<small>Explore <b>Plus</b></small></a>
+    <form class="searchbar" id="search-form">
+      <input id="search-input" type="search" placeholder="Search for products, brands and more">
+      <button aria-label="Search">⌕</button>
+    </form>
+    <nav class="top-actions">
+      <a class="nav-login" id="account-link" href="login.html">Login</a>
+      <a href="#cart">Cart <span class="cart-count" id="cart-count">0</span></a>
+      <a href="orders.html" id="orders-link">Orders</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="category-strip">
+      <a href="#products" data-category="All"><span>▦</span>All</a>
+      <a href="#products" data-category="Electronics"><span>⌁</span>Electronics</a>
+      <a href="#products" data-category="Accessories"><span>⌘</span>Accessories</a>
+      <a href="#products" data-category="Fashion"><span>♧</span>Fashion</a>
+      <a href="#products" data-category="Home"><span>⌂</span>Home</a>
+      <a href="#products" data-category="More"><span>✦</span>More</a>
+    </section>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">WELCOME TO HVR STORE</p>
+        <h1>Big savings.<br><span>Better shopping.</span></h1>
+        <p>Discover everyday essentials and tech picks at great prices.</p>
+        <a class="button button-yellow" href="#products">Shop now <span>→</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-tag">DEALS<br><strong>LIVE</strong></div>
+        <div class="hero-box">HVR<br><b>STORE</b></div>
+        <div class="hero-disc"></div>
+      </div>
+    </section>
+
+    <section class="deal-ribbon">
+      <div><strong>Top deals</strong><span>Fresh picks for your everyday needs</span></div>
+      <a href="#products">View all products →</a>
+    </section>
+
+    <section class="section products-section" id="products">
+      <div class="section-heading">
+        <div><p class="eyebrow">HANDPICKED FOR YOU</p><h2>Popular products</h2></div>
+        <span class="muted" id="product-status">Loading products...</span>
+      </div>
+      <div class="product-grid" id="product-list"></div>
+    </section>
+
+    <section class="section cart-section" id="cart">
+      <div class="section-heading">
+        <div><p class="eyebrow">READY WHEN YOU ARE</p><h2>Your shopping cart</h2></div>
+        <span class="muted">Your cart is saved for this browser</span>
+      </div>
+      <div class="cart-layout">
+        <div class="cart-items" id="cart-items"><p class="muted">Loading cart...</p></div>
+        <aside class="price-card">
+          <h3>Price details</h3>
+          <div class="price-line"><span>Items total</span><strong id="cart-subtotal">₹0</strong></div>
+          <div class="price-line"><span>Delivery</span><strong class="green">FREE</strong></div>
+          <hr>
+          <div class="price-line total-line"><span>Total amount</span><strong id="cart-total">₹0</strong></div>
+          <button class="button button-primary full-width" id="place-order-btn" disabled>Place order</button>
+          <p class="tiny muted">Login is required to place an order.</p>
+          <p id="order-message" class="form-message"></p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div>✓ <span><b>Easy shopping</b><small>Simple online experience</small></span></div>
+      <div>▣ <span><b>Secure data</b><small>Backend powered by AWS</small></span></div>
+      <div>↻ <span><b>Order tracking</b><small>View your order history</small></span></div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="index.html"><span>HVR</span> Store</a><p>HVR Store — AWS Serverless E-Commerce Project</p><small>Built with Amazon S3, API Gateway, AWS Lambda and DynamoDB</small></footer>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

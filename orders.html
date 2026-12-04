@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Orders | HVR Store</title><link rel="stylesheet" href="style.css">
+<style>.orders-wrap{background:white;padding:28px;border-radius:5px;min-height:300px}.order-card{border:1px solid var(--line);padding:18px;border-radius:5px;margin:12px 0}.order-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.order-id{font-weight:700;color:var(--navy)}.order-status{color:var(--green);font-size:12px;font-weight:700}.order-meta{font-size:13px;color:var(--muted);margin-top:12px}.page-head{margin:5px 0 20px}.page-head h1{font-size:24px;margin:0 0 5px}</style></head>
+<body><header class="topbar"><a class="brand" href="index.html"><span>HVR</span> Store<small>Explore <b>Plus</b></small></a><nav class="top-actions"><a href="index.html">Continue shopping</a><a href="login.html">Login</a></nav></header>
+<main><div class="page-head"><p class="eyebrow">YOUR ACCOUNT</p><h1>My orders</h1></div><section class="orders-wrap" id="orders-list">Loading your orders...</section></main>
+<footer><a class="brand footer-brand" href="index.html"><span>HVR</span> Store</a><p>HVR Store — AWS Serverless E-Commerce Project</p></footer>
+<script>
+const API_BASE_URL="https://rztsdst9r2.execute-api.us-east-1.amazonaws.com";
+(async()=>{
+ const box=document.getElementById("orders-list"),customerId=localStorage.getItem("hvrCustomerId");
+ if(!customerId){box.innerHTML='Please <a style="color:#2874f0;font-weight:bold" href="login.html">login</a> to view your orders.';return;}
+ try{
+  const response=await fetch(API_BASE_URL+"/orders/history",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({customerId})});
+  const data=await response.json();if(!response.ok)throw new Error(data.message||"Unable to load orders.");
+  const orders=Array.isArray(data.orders)?data.orders:(Array.isArray(data)?data:[]);
+  if(!orders.length){box.textContent="You haven't placed any orders yet.";return;}
+  box.innerHTML=orders.map(o=>`<article class="order-card"><div class="order-top"><span class="order-id">Order: ${String(o.orderId||"")}</span><span class="order-status">${String(o.status||"PLACED")}</span></div><div class="order-meta">Total: ₹${Number(o.totalAmount||o.total||0).toLocaleString("en-IN")} · ${String(o.createdAt||o.orderDate||"")}</div></article>`).join("");
+ }catch(err){box.textContent=err.message;}
+})();
+</script></body></html>
