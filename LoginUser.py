@@ -56,14 +56,12 @@ def lambda_handler(event, context):
                 if hmac.compare_digest(
                     entered_hash,
                     stored_hash
-                ):
+                    ):
                     return make_response(200, {
                         "message": "Login successful",
-                        "customer": {
-                            "customerId": customer["customerId"],
-                            "name": customer["name"],
-                            "email": customer["email"]
-                        }
+                        "customerId": customer["customerId"],
+                        "name": customer["name"],
+                        "email": customer["email"]
                     })
 
             if "LastEvaluatedKey" not in result:
