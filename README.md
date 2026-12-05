@@ -1,7 +1,6 @@
 API Gateway
 ```
 Method	  Route	          Lambda
-
 GET	/products	GetProducts
 POST	/register	RegisterUser
 POST	/login	        LoginUser
